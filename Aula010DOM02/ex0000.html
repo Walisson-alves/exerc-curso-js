@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>treinando</title>
+    <style>
+        div#data{
+            font: normal 20pt Arial;
+            background: rgb(146, 238, 146);
+            color: rgb(236, 48, 48);
+            width: 200px;
+            height: 200px;
+            line-height: 200px;
+            text-align: center;
+        }
+    </style>
+
+</head>
+<body>
+    <h1>Meus testes</h1>
+    <div id ="data">
+        Bom dia!!
+    </div>
+    <script>
+        var c= window.document.querySelector('div#data')
+        c.addEventListener('click',clicar)
+        function clicar(){
+            c.innerText="calendario"
+            c.style.color='blue'
+        }
+        
+    </script>
+    
+</body>
+</html>

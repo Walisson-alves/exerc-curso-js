@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nacionalidade</title>
+</head>
+<body>
+    <h1> Nations Sistem</h1>
+    Essa é a nacionalidade escolhida: <input type="text" name="nationtxt" id="nationtxt">
+     <input type="button" value="clique aqui" onclick="clicar()">
+     <div id = "cidadania"></div>
+
+     <script>
+        function clicar(){
+            var nat = document.querySelector('input#nationtxt')
+            var res = document.querySelector('div#cidadania')
+            var nat1 = nat.value.toLowerCase().trim()
+            res.innerHTML = `<p> É ${nat1}</p> `
+            if(nat1 == 'brasileiro'){
+                res.innerHTML += `<p> Você é <strong> Brasileiro </strong></p>`
+            }else if(nat1=='sul-americano' || nat1=='chileno'){
+                res.innerHTML += 'Hablas Espanhol'
+            }else{
+                res.innerHTML += `Estrangeiro`
+            }
+
+
+        }
+        
+     </script>
+    
+</body>
+</html>

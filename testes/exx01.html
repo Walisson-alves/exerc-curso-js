@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faixa Etária</title>
+</head>
+<body>
+    <h1>Idades</h1>
+    digite sua idade: <input type="number" name="idade" id="idade" >anos!
+    <input type="button" value="age" onclick="clicar()">
+    <div id = "aniversário"></div>
+
+<script>
+   
+    
+    function clicar(){    
+    var id1 = document.querySelector('input#idade')
+    var res = document.querySelector('div#aniversário')
+    var anos = Number(id1.value)
+    res.innerHTML=`<p>sua idade é ${anos} anos !<\p>`
+     
+    if(anos<0 || anos>120){
+        res.innerHTML += '[ ERRO ] Essa idade não é permitida !'
+    }else if(anos<12){
+        res.innerHTML += 'criança'
+    }else if(anos<18){
+        res.innerHTML += 'adolescente'
+    }else if(anos<65){
+       res.innerHTML += 'adulto'
+    }else{
+        res.innerHTML += 'idoso'
+    }
+    
+
+    }
+    
+
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <style>
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+   
+        }
+        #calc{
+            flex-direction: column;
+            background-color: blueviolet;
+            border: black;
+            align-items: center;
+            grid-area: 20px;
+            padding: 30px;
+            display: flex; 
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+            font-size: 20px;
+            
+        }
+        #res{
+            background-color: #e0e0e0;
+            color: #333;
+            width: 30%;
+        }
+        
+
+        
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="calc">
+
+            <h1>Minha_Calculadora</h1>
+            <p>Calcule Aqui</p>
+
+
+            <input type="number" name="n1" id="n1">
+            <span id="sinal">+</span>
+            <input type="number" name="n2" id="n2">
+
+            <select name="operacion" id="op" onchange="mudarsinal()">
+                <option value="+">somar</option>
+                <option value="*">multiplicar</option>
+                <option value="-">subtrair</option>
+                <option value="/">dividir</option>
+            </select>
+
+            <input type="button" value="calcular" onclick="calcular()">
+            <div id="res">  </div>
+        </div>
+    </div>
+
+
+    <script>
+        function mudarsinal() {
+            var op = document.getElementById('op').value
+            var sinal = document.getElementById('sinal')
+            sinal.innerHTML = op
+
+        }
+
+        function calcular() {
+            var n1 = document.getElementById('n1')
+            var n2 = document.getElementById('n2')
+            var res = document.getElementById('res')
+            var op = document.getElementById('op').value
+            var resultado
+            if (op == '+') {
+                resultado = Number(n1.value) + Number(n2.value)
+
+
+            } else if (op == '*') {
+                resultado = Number(n1.value) * Number(n2.value)
+
+            } else if (op == '-') {
+                resultado = Number(n1.value) - Number(n2.value)
+
+
+
+            } else if (op == '/') {
+                if (Number(n2.value) == 0) {
+                    res.innerHTML = '[Erro] essa operação não pode ser executada'
+                    return
+                }
+                resultado = Number(n1.value) / Number(n2.value)
+            }
+            res.innerHTML = ` Valor ${resultado} `
+
+
+        }
+
+    </script>
+</body>
+
+</html>
