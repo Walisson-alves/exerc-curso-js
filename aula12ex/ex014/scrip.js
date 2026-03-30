@@ -29,9 +29,10 @@ function verificar() {
                 img.setAttribute('src', 'oldwoman.png')
             }
         }
-        res.innerHTML = `Detectamos um ${gen} com ${idade} anos de idade !`
+        res.innerHTML = ` Detectamos um ${gen} com ${idade} anos de idade ! `
         res.appendChild(img)
         res.style.textAlign = 'center'
+        
 
 
 
