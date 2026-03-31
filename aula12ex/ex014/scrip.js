@@ -3,6 +3,7 @@ function verificar() {
     var ano = data.getFullYear()
     var fAno = document.querySelector('input#txtano')
     var res = document.querySelector('div#res')
+    
     if (fAno.value.length == 0 || Number(fAno.value) > ano) {
         window.alert(' [ERRO] dados inexistentes !!')
     } else {
